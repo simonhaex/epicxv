@@ -25,10 +25,19 @@ header{position:relative;overflow:hidden;padding:calc(14px + env(safe-area-inset
 .beam{position:absolute;left:50%;top:0;width:60%;height:100%;transform:translateX(-50%);background:linear-gradient(#b8ff8a40,#b8ff8a00 85%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);animation:beam 5s ease-in-out infinite}
 @keyframes beam{50%{opacity:.45}}
 .logo{position:relative;display:block;width:100%;aspect-ratio:900/333;object-fit:cover;-webkit-mask:linear-gradient(#000 72%,transparent);mask:linear-gradient(#000 72%,transparent);animation:land .9s var(--ease) both}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
 @keyframes land{from{opacity:0;transform:translateY(-14px) scale(.97)}}
 .intro{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:4px;animation:up .6s .25s var(--ease) both}
 .intro h1{font-size:40px}
 .intro p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.tix{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:0 18px;min-height:64px;border-radius:6px;background:var(--acc);color:var(--acc-ink);text-decoration:none;font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;font-size:clamp(20px,6vw,26px);text-transform:uppercase;line-height:1.05;box-shadow:0 8px 28px #8cf03c40;animation:up .6s .3s var(--ease) both;transition:transform .15s}
+.tix:active{transform:scale(.98)}
+.tix small{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:13px;text-transform:none;opacity:.75;margin-top:3px}
+.tix i{font-style:normal;font-size:30px;transition:transform .25s var(--ease)}
+.tix:hover i{transform:translateX(4px)}
+.tix::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff70 50%,transparent 70%);transform:translateX(-100%);animation:shine 3.2s 1.2s ease-in-out infinite}
+@keyframes shine{40%,100%{transform:translateX(100%)}}
+.flink{display:inline-block;margin-top:4px;color:var(--acc);font-weight:600}
 .how{position:relative;margin:16px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:#060b07b3;font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center;animation:up .6s .35s var(--ease) both}
 .how b{color:var(--ink);font-weight:600}
 .how span{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:4px;background:var(--acc);color:var(--acc-ink);font-weight:700}
@@ -117,6 +126,7 @@ footer p{margin:0 0 10px}
   <div class="intro">
     <div><h1>Drankaanbod</h1><p>Jeugdcentrum 't Jass</p></div>
   </div>
+  <a class="tix" href="https://epic.eventsquare.store/rvn42jt0syju?utm_source=drankaanbod&amp;utm_medium=web" target="_blank" rel="noopener"><span>Koop nu je ticket online!<small>In voorverkoop spaar je €2</small></span><i aria-hidden="true">→</i></a>
   <div class="how"><span>+</span><div>Tik op <b>+</b> om drankjes aan je lijstje toe te voegen en <b>toon het aan de bar</b>.</div></div>
 </header>
 
@@ -126,7 +136,7 @@ footer p{margin:0 0 10px}
 
 <footer>
   <h2>Nog geen bandje?</h2>
-  <p>Koop je bandje bij één van onze verkopers of via de link in onze Instagram-bio (@epicxv_). In voorverkoop spaar je €2.</p>
+  <p>Koop je bandje bij één van onze verkopers of online. In voorverkoop spaar je €2.<br><a class="flink" href="https://epic.eventsquare.store/rvn42jt0syju?utm_source=drankaanbod&amp;utm_medium=web" target="_blank" rel="noopener">Koop je ticket online →</a></p>
   <p>Bier en kriek vanaf 16 jaar, sterke drank vanaf 18. Leeftijd kan aan de bar gecontroleerd worden. Drink met mate.</p>
 </footer>
 </div>
